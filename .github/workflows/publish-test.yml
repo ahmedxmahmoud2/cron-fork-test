@@ -1,0 +1,21 @@
+# Mirrors cronstrue publish.yml TRIGGER only (workflow_run of Build, branches:[main]).
+# No publish - it just proves whether a fork PR from a branch named "main" fires this listener.
+name: PublishTest
+on:
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  fired:
+    runs-on: ubuntu-latest
+    if: github.event.workflow_run.conclusion == 'success'
+    steps:
+      - run: |
+          echo "LISTENER FIRED"
+          echo "head_branch=${{ github.event.workflow_run.head_branch }}"
+          echo "head_sha=${{ github.event.workflow_run.head_sha }}"
+          echo "head_repo=${{ github.event.workflow_run.head_repository.full_name }}"
+          echo "event=${{ github.event.workflow_run.event }}"
