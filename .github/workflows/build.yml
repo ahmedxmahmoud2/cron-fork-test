@@ -1,9 +1,11 @@
 name: Build
 on:
   pull_request:
+  push:
+    branches: [main]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo "built ${{ github.event.pull_request.head.sha }}"
+      - run: echo "built ${{ github.sha }}"
